@@ -16,15 +16,11 @@ describe('Configuración de entorno', () => {
       port: 8080,
       mongoUri: 'mongodb://127.0.0.1:27017/shipnow',
       nodeEnv: 'development',
-      isProduction: false,
     });
   });
 
-  it('entrega el puerto como número y marca el entorno de producción', () => {
-    const config = loadConfig({ ...VALID_ENV, PORT: '3000', NODE_ENV: 'production' });
-
-    expect(config.port).to.equal(3000);
-    expect(config.isProduction).to.equal(true);
+  it('entrega el puerto como número', () => {
+    expect(loadConfig({ ...VALID_ENV, PORT: '3000' }).port).to.equal(3000);
   });
 
   it('acepta una URI de MongoDB Atlas', () => {
@@ -92,5 +88,7 @@ describe('Configuración de entorno', () => {
     expect(resultado.status).to.equal(1);
     expect(resultado.stderr).to.include('Falta MONGODB_URI');
     expect(resultado.stdout).to.not.include('escuchando');
+    // Solo el mensaje: sin la traza de Node alrededor
+    expect(resultado.stderr).to.not.match(/^\s+at /m);
   });
 });

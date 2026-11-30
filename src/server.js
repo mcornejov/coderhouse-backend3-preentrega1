@@ -1,9 +1,21 @@
-// La configuración se importa primero: si falta una variable crítica, el error se lanza
-// aquí y el proceso termina antes de conectar la base de datos o abrir el puerto.
-import { config, connectDB } from './config/index.js';
-import app from './app.js';
+// Punto de entrada: carga la configuración, conecta la base de datos y abre el puerto.
 
 async function start() {
+  let config;
+  let connectDB;
+  let app;
+
+  // La configuración se valida al importarla. Se importa aquí, y no al inicio del archivo,
+  // para poder mostrar solo el mensaje cuando falta una variable, sin la traza de Node.
+  try {
+    ({ config, connectDB } = await import('./config/index.js'));
+    ({ default: app } = await import('./app.js'));
+  } catch (error) {
+    if (error?.name !== 'ConfigError') throw error;
+    console.error(error.message);
+    process.exit(1);
+  }
+
   try {
     await connectDB();
     console.log('Conexión a MongoDB establecida');
