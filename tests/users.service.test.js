@@ -22,7 +22,7 @@ function fakeRepository(respuestas = {}) {
   };
 }
 
-// Hash de mentira: evita el costo de bcrypt y deja ver qué se guardó
+// Hash simulado: evita el costo de bcrypt y deja ver qué se guardó
 const hashPassword = async (password) => `hash(${password})`;
 const crearService = (repository) => new UsersService(repository, { hashPassword });
 
@@ -91,6 +91,8 @@ describe('UsersService (sin base de datos)', () => {
         { lastName: 42 },
         { email: 'sin-arroba' },
         { email: 123 },
+        { email: 'a@b..cl' },
+        { email: `${'a'.repeat(250)}@b.cl` },
         { password: 'corta' },
         { password: 12345678 },
         { password: 'ñ'.repeat(40) },

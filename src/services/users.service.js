@@ -145,10 +145,7 @@ export class UsersService {
         problemas.push(`${campo} debe ser un texto de 1 a ${NAME_MAX_LENGTH} caracteres`);
       }
     }
-    if (
-      datos.email !== undefined &&
-      !(isEmail(datos.email) && datos.email.length <= EMAIL_MAX_LENGTH)
-    ) {
+    if (datos.email !== undefined && !isEmail(datos.email, EMAIL_MAX_LENGTH)) {
       problemas.push('email debe ser una dirección de correo válida');
     }
     if (datos.password !== undefined) {
@@ -159,7 +156,7 @@ export class UsersService {
         Buffer.byteLength(datos.password, 'utf8') > PASSWORD_MAX_BYTES
       ) {
         problemas.push(
-          `password debe ser un texto de al menos ${PASSWORD_MIN_LENGTH} caracteres y a lo más ${PASSWORD_MAX_BYTES} bytes`,
+          `password debe ser un texto de al menos ${PASSWORD_MIN_LENGTH} caracteres y como máximo ${PASSWORD_MAX_BYTES} bytes`,
         );
       }
     }

@@ -69,6 +69,16 @@ describe('API de usuarios', () => {
       expect(await UserModel.countDocuments()).to.equal(1);
     });
 
+    it('rechaza de inmediato un email enorme armado para hacer lenta la validación', async () => {
+      const inicio = Date.now();
+      const response = await request(app)
+        .post('/api/users')
+        .send(validUser({ email: `a@${'.'.repeat(90000)}@` }));
+
+      esperarError(response, 400, 'VALIDATION_ERROR');
+      expect(Date.now() - inicio).to.be.below(1000);
+    });
+
     it('responde 400 VALIDATION_ERROR con datos incompletos o inválidos', async () => {
       esperarError(
         await request(app).post('/api/users').send({ firstName: 'Ana' }),
@@ -130,9 +140,14 @@ describe('API de usuarios', () => {
     it('actualiza nombre y rol, pero no el email ni la contraseña', async () => {
       const creado = await crearUsuario();
 
-      const response = await request(app)
-        .put(`/api/users/${creado._id}`)
-        .send({ firstName: 'Ana', role: USER_ROLES.ADMIN, email: 'otro@test.com' });
+      const hashAntes = (await UserModel.findById(creado._id).select('+password')).password;
+
+      const response = await request(app).put(`/api/users/${creado._id}`).send({
+        firstName: 'Ana',
+        role: USER_ROLES.ADMIN,
+        email: 'otro@test.com',
+        password: 'otra-clave-456',
+      });
 
       expect(response.status).to.equal(200);
       expect(response.body.payload).to.include({
@@ -140,6 +155,8 @@ describe('API de usuarios', () => {
         role: USER_ROLES.ADMIN,
         email: 'camila.torres@test.com',
       });
+      const hashDespues = (await UserModel.findById(creado._id).select('+password')).password;
+      expect(hashDespues).to.equal(hashAntes);
     });
 
     it('responde 400 VALIDATION_ERROR con un rol inválido y 404 si el usuario no existe', async () => {

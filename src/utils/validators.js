@@ -16,10 +16,17 @@ export const isNonNegativeNumber = (valor) =>
 /** @returns {boolean} true si es un entero mayor o igual a cero. */
 export const isNonNegativeInteger = (valor) => Number.isSafeInteger(valor) && valor >= 0;
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Cada parte del dominio excluye el punto: así el patrón no tiene dos formas de leer el mismo
+// texto y su costo es lineal, incluso con entradas hechas para hacerlo lento.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
-/** @returns {boolean} true si el texto tiene forma de email. */
-export const isEmail = (valor) => typeof valor === 'string' && EMAIL_PATTERN.test(valor);
+/**
+ * @param {unknown} valor
+ * @param {number} maxLength largo máximo admitido; se comprueba antes de evaluar el patrón
+ * @returns {boolean} true si el texto tiene forma de email y no supera el largo máximo
+ */
+export const isEmail = (valor, maxLength) =>
+  typeof valor === 'string' && valor.length <= maxLength && EMAIL_PATTERN.test(valor);
 
 /**
  * Copia solo los campos permitidos que vengan definidos en el origen.
