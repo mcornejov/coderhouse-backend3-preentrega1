@@ -31,7 +31,32 @@ describe('Aplicación', () => {
 
     expect(response.status).to.equal(400);
     expect(response.body.status).to.equal('error');
-    expect(response.body.error).to.equal('VALIDATION_ERROR');
+    expect(response.body.error).to.equal('BAD_REQUEST');
+  });
+
+  it('un cuerpo con una codificación no soportada responde 415 y no un error interno', async () => {
+    const response = await request(app)
+      .post('/api/products')
+      .set('Content-Type', 'application/json; charset=latin1')
+      .send('{"name":"Caja","price":1}');
+
+    expect(response.status).to.equal(415);
+    expect(response.body).to.deep.equal({
+      status: 'error',
+      error: 'UNSUPPORTED_MEDIA_TYPE',
+      message: 'La codificación del cuerpo de la petición no está soportada',
+    });
+  });
+
+  it('un cuerpo marcado como comprimido que no lo está responde 400 y no un error interno', async () => {
+    const response = await request(app)
+      .post('/api/products')
+      .set('Content-Type', 'application/json')
+      .set('Content-Encoding', 'gzip')
+      .send('{"name":"Caja","price":1}');
+
+    expect(response.status).to.equal(400);
+    expect(response.body.error).to.equal('BAD_REQUEST');
   });
 
   it('no anuncia la tecnología del servidor en las cabeceras', async () => {

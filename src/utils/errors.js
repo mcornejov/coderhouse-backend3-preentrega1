@@ -18,6 +18,11 @@ export const ERRORS = Object.freeze({
     statusCode: 400,
     message: 'El cuerpo de la petición no es un JSON válido',
   }),
+  BAD_REQUEST: Object.freeze({
+    code: 'BAD_REQUEST',
+    statusCode: 400,
+    message: 'La petición no se pudo procesar',
+  }),
   PRODUCT_NOT_FOUND: Object.freeze({
     code: 'PRODUCT_NOT_FOUND',
     statusCode: 404,
@@ -42,6 +47,11 @@ export const ERRORS = Object.freeze({
     code: 'PAYLOAD_TOO_LARGE',
     statusCode: 413,
     message: 'El cuerpo de la petición supera el tamaño permitido',
+  }),
+  UNSUPPORTED_MEDIA_TYPE: Object.freeze({
+    code: 'UNSUPPORTED_MEDIA_TYPE',
+    statusCode: 415,
+    message: 'La codificación del cuerpo de la petición no está soportada',
   }),
   INTERNAL_SERVER_ERROR: Object.freeze({
     code: 'INTERNAL_SERVER_ERROR',
