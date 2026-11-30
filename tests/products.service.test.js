@@ -3,7 +3,7 @@ import { ProductsService, statusForStock } from '../src/services/products.servic
 import { PRODUCT_STATUS, PRODUCT_STATUS_FILTER_ALL } from '../src/constants/index.js';
 import { UNKNOWN_ID, validProduct } from './helpers.js';
 
-// Repository de mentira: el service se prueba sin base de datos ni servidor HTTP.
+// Repository simulado: el service se prueba sin base de datos ni servidor HTTP.
 // Anota cada llamada para poder revisar qué le pidió el service.
 function fakeRepository(respuestas = {}) {
   const llamadas = [];
