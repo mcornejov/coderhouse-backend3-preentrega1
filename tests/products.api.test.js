@@ -127,6 +127,12 @@ describe('API de productos', () => {
 
     it('responde 400 INVALID_ID si el id no tiene formato válido', async () => {
       esperarError(await request(app).get('/api/products/123'), 400, 'INVALID_ID');
+      // Largo correcto, pero con caracteres que no son hexadecimales
+      esperarError(
+        await request(app).get('/api/products/zzzzzzzzzzzzzzzzzzzzzzzz'),
+        400,
+        'INVALID_ID',
+      );
     });
   });
 

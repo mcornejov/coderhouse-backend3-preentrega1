@@ -1,5 +1,6 @@
 import ProductModel from '../models/product.model.js';
 import { LIST_MAX_RESULTS } from '../constants/index.js';
+import { isObjectId } from './objectId.js';
 
 // Campos internos que nunca salen del repository
 const PUBLIC_PROJECTION = '-__v -deletedAt';
@@ -7,7 +8,6 @@ const PUBLIC_PROJECTION = '-__v -deletedAt';
 const DEFAULT_SORT = { createdAt: -1, _id: -1 };
 // Filtro que se aplica a todas las consultas: los productos eliminados no existen para el resto de la app
 const NOT_DELETED = { deletedAt: null };
-const OBJECT_ID_PATTERN = /^[0-9a-fA-F]{24}$/;
 
 /**
  * Acceso a datos de productos. Es la única capa de productos que conoce Mongoose:
@@ -28,7 +28,7 @@ export class ProductsRepository {
    * @returns {boolean}
    */
   isValidId(id) {
-    return typeof id === 'string' && OBJECT_ID_PATTERN.test(id);
+    return isObjectId(id);
   }
 
   /**

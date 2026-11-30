@@ -1,11 +1,11 @@
 import UserModel from '../models/user.model.js';
 import { LIST_MAX_RESULTS } from '../constants/index.js';
+import { isObjectId } from './objectId.js';
 import { AppError, ERRORS } from '../utils/errors.js';
 
 // El hash de la contraseña queda fuera por el `select: false` del modelo; aquí se quita además __v
 const PUBLIC_PROJECTION = '-__v';
 const DEFAULT_SORT = { createdAt: -1, _id: -1 };
-const OBJECT_ID_PATTERN = /^[0-9a-fA-F]{24}$/;
 // Código con que MongoDB rechaza un valor repetido en un índice único
 const DUPLICATE_KEY_CODE = 11000;
 
@@ -26,7 +26,7 @@ export class UsersRepository {
    * @returns {boolean} true si el texto puede ser un identificador de usuario
    */
   isValidId(id) {
-    return typeof id === 'string' && OBJECT_ID_PATTERN.test(id);
+    return isObjectId(id);
   }
 
   /**
