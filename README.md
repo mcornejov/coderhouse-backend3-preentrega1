@@ -7,6 +7,9 @@ Esta entrega deja la base del proyecto: los recursos **Products** y **Users** or
 (Router → Controller → Service → Repository → Model), una configuración de entorno que se valida al
 arrancar y un diccionario de constantes para roles y estados.
 
+Acceso directo a lo que pide la consigna: [cómo correr el proyecto](#cómo-correr-el-proyecto) y
+[por qué separé esta lógica entre Service y Repository](#por-qué-separé-esta-lógica-entre-service-y-repository).
+
 ## Contenido
 
 - [Tecnologías](#tecnologías)
